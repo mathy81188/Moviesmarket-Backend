@@ -13,4 +13,5 @@ router.get(
   passport.authenticate("google", { successRedirect: "/" })
 );
 
+
 export default router;

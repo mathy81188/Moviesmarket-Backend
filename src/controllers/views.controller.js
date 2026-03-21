@@ -148,15 +148,19 @@ async function regeneratePasswordEmailRender(req, res) {
 
 async function upload(req, res) {
   // Puedes obtener el userId desde la sesión u otro lugar
-  const { email } = req.session;
 
-  // Buscar al usuario en la base de datos usando el email
-  const user = await usersManager.findByEmail(email);
+ // 2. Dependiendo de cómo armaste tu login, el email puede venir de dos lados:
+      const email = (req.user && req.user.email) ? req.user.email : req.session.email;
+  // 3. Buscamos al usuario
+      const user = await usersManager.findByEmail(email);
 
-  // Si el usuario existe, obtén su ID
-  const userId = user ? user._id : null;
+      // 4. Transformamos el _id a texto plano (Handlebars a veces bloquea los ObjectId de Mongo)
+      const userId = user ? user._id.toString() : null;
 
-  res.render("uploadImages", { userId });
+      console.log("ID que viaja a Handlebars:", userId);
+
+      // 5. Renderizamos la vista
+      res.render("uploadImages", { userId });
 }
 
 async function upgradePremium(req, res) {

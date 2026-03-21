@@ -128,11 +128,35 @@ async function signUp(req, res) {
   }
 }
 
+// async function logOut(req, res) { original
+  
+//   // req.session.destroy(() => {
+//   //   res.redirect("/login");
+//  // });
+// }
+
 async function logOut(req, res) {
-  req.session.destroy(() => {
-    res.redirect("/login");
-  });
-}
+    // 1. Passport limpia al usuario
+    req.logout(function(err) {
+        if (err) { return next(err); }
+        
+        // 2. Express-session destruye la sesión en MongoDB
+        req.session.destroy((err) => {
+            if (err) {
+                console.log("Error al destruir la sesión:", err);
+                return res.status(500).send("Error al cerrar sesión");
+            }
+            
+            // 3. Limpiamos la cookie del navegador (el nombre por defecto suele ser 'connect.sid')
+            res.clearCookie('connect.sid'); 
+            
+            // 4. Redirigimos al login
+            res.redirect('/login');
+        });
+    });
+
+
+ }
 
 async function getUserById(req, res) {
   const { id } = req.params;

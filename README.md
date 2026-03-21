@@ -48,7 +48,9 @@ SESSION_SECRET=inventa_un_texto_secreto_cualquiera
 GMAIL_USER=tu_email@gmail.com
 GMAIL_PASSWORD=tu_app_password_de_google_de_16_letras
 NODE_ENV=development
-## Uso
+```
+
+# Uso
 
 1. Inicia el servidor:
    npm start
@@ -57,7 +59,23 @@ NODE_ENV=development
    e-commerce http://localhost:8080/
    Administrador http://localhost:8080/admin/user
 
-## Tecnologías utilizadas
+## ⚠️ Nota importante sobre la subida de archivos (Multer)
+
+Git, por defecto, no incluye carpetas vacías en el repositorio. Dado que este proyecto utiliza `multer` para la gestión y carga de imágenes dinámicas, es **estrictamente necesario** crear las carpetas de destino de forma manual antes de probar la subida de archivos. 
+
+De lo contrario, el servidor arrojará un error `ENOENT: no such file or directory`.
+
+Asegúrate de crear la siguiente estructura de carpetas dentro de `src/`:
+
+```text
+src/
+ └── img/
+      ├── profile/
+      ├── product/
+      └── document/
+```
+      
+### Tecnologías utilizadas
 
 - Node.js
 - Express.js
