@@ -33,6 +33,21 @@ Este proyecto es un backend para un e-commerce que ofrece una variedad de funcio
 
 npm install
 
+## ⚙️ Variables de Entorno
+
+Para ejecutar este proyecto de forma local, es necesario configurar las variables de entorno. 
+Crea un archivo llamado `.env` en la raíz del proyecto y agrega las siguientes variables reemplazando los valores con tus propias credenciales:
+
+```env
+MONGO_URI=tu_string_de_conexion_a_mongo_aqui
+GOOGLE_CLIENT_ID=tu_client_id_de_google_aqui
+GOOGLE_CLIENT_SECRET=tu_client_secret_aqui
+PASSPORT_CLIENTID=mismo_client_id_de_google
+PASSPORT_CLIENTSECRET=mismo_client_secret
+SESSION_SECRET=inventa_un_texto_secreto_cualquiera
+GMAIL_USER=tu_email@gmail.com
+GMAIL_PASSWORD=tu_app_password_de_google_de_16_letras
+NODE_ENV=development
 ## Uso
 
 1. Inicia el servidor:
