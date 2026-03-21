@@ -1,6 +1,7 @@
 # E-commerce Backend
 
 Este proyecto es un backend para un e-commerce que ofrece una variedad de funcionalidades, incluyendo autenticación de usuarios, gestión de productos, carrito de compras y finalización de compras. Está desarrollado en Node.js y utiliza Express.js como framework web.
+1er lanzamiento febrero 2024
 
 ## Funcionalidades
 
