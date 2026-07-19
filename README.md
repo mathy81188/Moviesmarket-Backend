@@ -45,7 +45,7 @@ La API se encuentra 100% documentada bajo el estándar de **OpenAPI 3.0** utiliz
 Para explorar y probar los endpoints interactivos, levantá el servidor localmente y accedé a:
 👉 **[http://localhost:8080/api/docs](http://localhost:8080/api/docs)**
 
-![Documentación con Swagger](./public/img/swagger-ui.jpg)
+![Documentación con Swagger](./public/img/swagger-ui.png)
 
 ---
 
@@ -63,10 +63,10 @@ SESSION_SECRET=inventa_un_texto_secreto_cualquiera
 GMAIL_USER=tu_email@gmail.com
 GMAIL_PASSWORD=tu_app_password_de_google_de_16_letras
 NODE_ENV=development
-
+```
 ---
 
-## 🚀 Instalación y Uso
+## Instalación y Uso
 
 1. **Requisitos previos:** Asegurate de tener Node.js instalado en tu sistema.
 
