@@ -50,7 +50,7 @@ app.use(
   })
 );
 
-app.use(errorMidlleware);
+
 
 //passport
 app.use(passport.initialize());
@@ -90,6 +90,9 @@ const httpServer = app.listen(8080, () => {
   logger.debug("escuchando puerto 8080");
 });
 
+//manejador de errores
+app.use(errorMidlleware);
+
 //socket
 const socketServer = new Server(httpServer);
 
@@ -103,7 +106,8 @@ const onConnection = async (socket) => {
 socketServer.on("connection", onConnection);
 
 //manejador de errores
-app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).send("Error interno del servidor");
-});
+// app.use((err, req, res, next) => {
+//   console.error(err.stack);
+//   res.status(500).send("Error interno del servidor");
+// });
+
