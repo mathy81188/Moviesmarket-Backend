@@ -63,7 +63,10 @@ app.set("views", join(__dirname, "../views"));
 app.set("view engine", "handlebars");
 
 //SWAGGER
-
+// Redirección automática de la raíz a swagger desde Render
+app.get('/', (req, res) => {
+    res.redirect('/api-docs');
+});
 app.use("/api/docs", swaggerUiExpress.serve, swaggerUiExpress.setup(specs));
 
 //views
@@ -105,9 +108,5 @@ const onConnection = async (socket) => {
 
 socketServer.on("connection", onConnection);
 
-//manejador de errores
-// app.use((err, req, res, next) => {
-//   console.error(err.stack);
-//   res.status(500).send("Error interno del servidor");
-// });
+
 
