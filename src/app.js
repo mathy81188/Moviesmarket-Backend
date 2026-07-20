@@ -65,7 +65,7 @@ app.set("view engine", "handlebars");
 //SWAGGER
 // Redirección automática de la raíz a swagger desde Render
 app.get('/', (req, res) => {
-    res.redirect('/api-docs');
+    res.redirect('/api/docs');
 });
 app.use("/api/docs", swaggerUiExpress.serve, swaggerUiExpress.setup(specs));
 
